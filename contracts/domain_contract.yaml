@@ -1,0 +1,34 @@
+version: "2.0"
+framework: "Verispec-OS"
+
+roles:
+  - Admin
+  - Operator
+  - Analyst
+  - Viewer
+
+never_expose:
+  User:
+    - password_hash
+    - totp_secret
+    - api_token_hash
+
+entities:
+  SampleEntity:
+    description: "Template entity demonstrating field-level RBAC and invariant bounds."
+    fields:
+      id:
+        Admin: r
+        Operator: r
+        Analyst: r
+        Viewer: r
+      unit_price:
+        Admin: rw
+        Operator: none
+        Analyst: r
+        Viewer: none
+      net_weight_ct:
+        Admin: rw
+        Operator: rw
+        Analyst: r
+        Viewer: r
