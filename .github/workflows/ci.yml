@@ -21,7 +21,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.${GITHUB_SERVER_URL}/.extraheader=${AUTH_HEADER}" clone --depth=1 --no-checkout "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" .
+          git -c "http.${GITHUB_SERVER_URL}/.extraheader=${AUTH_HEADER}" fetch --depth=1 origin "${GITHUB_SHA}"
+          git checkout --detach "${GITHUB_SHA}"
 
       - name: Lint pre-commit hook with ShellCheck
         run: shellcheck .agent/git-hooks/pre-commit
@@ -55,9 +61,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.${GITHUB_SERVER_URL}/.extraheader=${AUTH_HEADER}" clone --no-checkout "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" .
+          git -c "http.${GITHUB_SERVER_URL}/.extraheader=${AUTH_HEADER}" fetch origin "${GITHUB_SHA}"
+          git checkout --detach "${GITHUB_SHA}"
 
       - name: Install uv
         uses: astral-sh/setup-uv@v5
