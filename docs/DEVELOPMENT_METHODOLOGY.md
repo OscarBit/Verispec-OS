@@ -35,6 +35,23 @@ Every non-negotiable domain rule is assigned an immutable identifier (`RN-01`, `
 
 ---
 
-## 4. Continuous Evolution (`methodology-researcher`)
+## 4. Language-Agnostic Verification Matrix
+
+The Verispec-OS governance kernel (`AGENTS.md`, 5-Track Router, `sr-critic-reviewer`, `domain_contract.yaml`, `pre-commit`) is **language-agnostic**. Teams adopting Verispec-OS for non-Python repositories can either:
+1. **Keep the Python Governance Sidecar:** Retain `uv` + `pytest` solely to validate `contracts/domain_contract.yaml` and `RN-XX` rules alongside native app CI commands.
+2. **Swap to Native Tooling at Bootstrap:** Replace `tests/test_invariants.py` and `.github/workflows/ci.yml` with your stack's native equivalents:
+
+| Ecosystem | Property-Based Tests | Lint & Format | Static Types | Dependency Audit |
+| :--- | :--- | :--- | :--- | :--- |
+| **Python *(Default)*** | `pytest` + `Hypothesis` | `ruff check` + `ruff format --check` | `mypy --strict` | `pip-audit` |
+| **TypeScript / JS** | `vitest` + `fast-check` | `eslint` + `prettier` / `biome` | `tsc --noEmit` (`strict: true`) | `npm audit` / `pnpm audit` |
+| **Go** | `go test` + `rapid` / `testing/quick` | `golangci-lint` + `gofmt` | `go vet` / `staticcheck` | `govulncheck ./...` |
+| **Rust** | `cargo test` + `proptest` | `cargo clippy -- -D warnings` + `cargo fmt --check` | `rustc` | `cargo audit` |
+| **Java / Kotlin** | `JUnit 5` + `jqwik` | `Spotless` / `ktlint` | `javac` / `kotlinc` + `ErrorProne` | `OWASP Dependency-Check` |
+| **C# / .NET** | `xUnit` + `FsCheck` | `dotnet format --verify-no-changes` | `dotnet build /warnaserror` | `dotnet list package --vulnerable` |
+
+---
+
+## 5. Continuous Evolution (`methodology-researcher`)
 
 Verispec-OS is designed to evolve alongside frontier AI research. Invoke the `methodology-researcher` skill periodically to audit the framework against new empirical benchmarks in agent orchestration, formal verification, and security, logging adopted improvements in `CHANGELOG.md` and `docs/adr/`.

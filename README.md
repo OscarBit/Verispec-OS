@@ -8,7 +8,7 @@
 [![AI Compatibility](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex%20CLI-059669?style=flat-square)](#)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](./LICENSE)
 
-**Verispec-OS** is a living, model-agnostic software, data, and research engineering operating system. Instead of relying on probabilistic prompt instructions ("vibe coding"), Verispec-OS places autonomous AI coding agents on **deterministic rails** using progressive context disclosure, blast-radius routing, clean-context adversarial reviews, and automated invariant drift checks.
+**Verispec-OS** is a living, model-agnostic, language-agnostic software, data, and research engineering operating system. Instead of relying on probabilistic prompt instructions ("vibe coding"), Verispec-OS places autonomous AI coding agents on **deterministic rails** using progressive context disclosure, blast-radius routing, clean-context adversarial reviews, and automated invariant drift checks.
 
 ---
 
@@ -20,6 +20,14 @@
 | **Process Overhead on Simple Tasks:** Heavy specs slow down quick bugfixes or Q&A. | **5-Track Execution Router:** Separates Read-Only Queries (`Track 0`) and Surgical Fixes (`Track 1`) from Features (`Track 2`), Breaking Changes (`Track 3`), and Spikes (`Track 4`). |
 | **Self-Approval Bias:** An agent reviewing its own plan misses security and edge-case flaws. | **Adversarial Clean-Context Critic:** Isolated `sr-critic-reviewer` subagent audits specs and diffs against OWASP, DbC, and domain invariants (`RN-XX`). |
 | **Silent Schema & Security Drift:** New fields bypass RBAC or break data contracts. | **Deterministic Git & CI Gates:** Cross-IDE `.git/hooks/pre-commit` + `Hypothesis` property tests enforce 100% contract coverage before commit. |
+
+### What It Catches Automatically
+- **Unplanned Protected Edits (`[GOV-01]`):** Modifying `contracts/`, `tests/test_invariants.py`, `AGENTS.md`, or `.github/workflows/` without an active `PLAN.md` fails commit immediately.
+- **Credential & Secret Leaks (`[SEC-01]` / `[SEC-02]`):** Staged `.env`/`.pem`/`.key` files or token patterns (`AKIA...`, `sk-...`) are blocked locally and scanned in CI via OSS `gitleaks`.
+- **Invariant & Edge-Case Bugs (`RN-02`):** `Hypothesis` falsifies domain conservation rules across 200 deterministic cases on every push.
+- **Context Rot & Doc Drift (`test_kernel_governance.py`):** Fails CI if `AGENTS.md` reaches 120+ lines, any `SKILL.md` lacks valid frontmatter, or any `RN-XX` pointer in `BUSINESS_RULES.md` breaks.
+
+> **Any Language:** The governance kernel is 100% language-agnostic—use the Python (`uv` + `pytest`) sidecar out of the box or swap in native property-testing stacks for TypeScript, Go, Rust, Java, or C# ([Verification Matrix](./docs/DEVELOPMENT_METHODOLOGY.md#4-language-agnostic-verification-matrix)).
 
 ---
 
