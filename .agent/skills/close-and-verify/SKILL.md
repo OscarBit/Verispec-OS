@@ -11,5 +11,6 @@ Before concluding any Track 2 or Track 3 task, verify every gate in sequence:
 3. **Documentation Sync:**
    - Update `docs/BUSINESS_RULES.md` if any `RN-XX` invariant was added or modified.
    - Update `CHANGELOG.md` under `[Unreleased]` following Keep a Changelog format.
-   - Archive or remove ephemeral `PLAN.md` once all acceptance criteria are verified.
-4. **Conventional Commit:** Stage changes and commit following `COMMIT_CONVENTION.md` referencing `CR-YYYY-NNN` and/or `ADR-NNN`.
+4. **Conventional Commit & Ephemeral Cleanup:**
+   - Stage changes and commit following `COMMIT_CONVENTION.md` referencing `CR-YYYY-NNN` and/or `ADR-NNN` (keep `PLAN.md` present during commit so `[GOV-01]` passes).
+   - Remove or archive ephemeral `PLAN.md` immediately after `git commit` succeeds.

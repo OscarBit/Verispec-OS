@@ -7,8 +7,8 @@
 
 ## 2. Active Domain Profile & Commands
 - **Active Profile:** `.agent/skills/profile-<ACTIVE_PROFILE>/SKILL.md` *(set during QUICKSTART bootstrap)*
-- **Verify & Drift Check:** `uv run pytest tests/test_invariants.py -v`
-- **Lint & Static Analysis:** `uv run ruff check --fix . && uv run mypy . --strict`
+- **Verify & Drift Check:** `HYPOTHESIS_PROFILE=ci uv run pytest tests/ -v`
+- **Lint & Static Analysis:** `uv run ruff check . && uv run ruff format --check . && uv run mypy . --strict`
 - **Security Scan:** `uv run pip-audit && gitleaks detect --no-git -v`
 
 ## 3. 5-Track Execution Router (Classify Every Prompt First)

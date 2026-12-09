@@ -3,6 +3,7 @@
 > **Deterministic Governance, Design by Contract, and Multi-Domain Workflows for Human + AI Engineering.**
 
 [![Methodology](https://img.shields.io/badge/Methodology-Verispec--OS%20v2-0f172a?style=flat-square)](#)
+[![CI](https://github.com/OscarBit/verispec-os/actions/workflows/ci.yml/badge.svg)](https://github.com/OscarBit/verispec-os/actions/workflows/ci.yml)
 [![Paradigm](https://img.shields.io/badge/Paradigm-SDD%20%7C%20DbC%20%7C%20TDD-2563eb?style=flat-square)](#)
 [![AI Compatibility](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex%20CLI-059669?style=flat-square)](#)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](./LICENSE)
@@ -65,12 +66,14 @@ Verispec-OS uses a single universal governance kernel paired with pluggable doma
 
 ## Quickstart
 
-1. **Clone & Initialize:**
+1. **Clone, Create `.venv` & Initialize:**
    ```bash
    git clone https://github.com/OscarBit/verispec-os.git <new-project>
    cd <new-project>
    rm -rf .git && git init && git branch -M main
-   cp .agent/git-hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+   git config core.hooksPath .agent/git-hooks
+   chmod +x .agent/git-hooks/pre-commit
+   uv sync --locked --group dev   # Creates .venv with locked verification tools (omit if swapping out Python)
    ```
 2. **Bootstrap via AI:** Open your AI IDE or CLI (Antigravity, Claude Code, Codex CLI) and follow [`QUICKSTART.md`](./QUICKSTART.md) to run the `/grill-me` project initialization interview.
 3. **Read the Full Playbook:** See [`docs/DEVELOPMENT_METHODOLOGY.md`](./docs/DEVELOPMENT_METHODOLOGY.md), [`COMMIT_CONVENTION.md`](./COMMIT_CONVENTION.md), and [`CHANGELOG.md`](./CHANGELOG.md).

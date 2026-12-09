@@ -3,6 +3,16 @@
 All notable changes to **Verispec-OS** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Conventional Commits](./COMMIT_CONVENTION.md).
 
+## [Unreleased]
+
+### Added
+- **CI & Executable Contracts (`CR-2026-001`):** Added `pyproject.toml`, `uv.lock`, and hardened `.github/workflows/ci.yml` running `shellcheck`, `ruff`, `mypy --strict`, `pytest` + deterministic `Hypothesis` (`ci` profile), `pip-audit`, and OSS `gitleaks` on every push and PR.
+- **Kernel Governance Meta-Suite (`tests/test_kernel_governance.py`):** Added automated checks for `AGENTS.md`/`SKILL.md` line budgets, YAML frontmatter, `BUSINESS_RULES.md` verification traceability, hidden/bidi Unicode hygiene, and isolated `tmp_path` behavioral tests for `.agent/git-hooks/pre-commit`.
+
+### Fixed
+- Resolved `[GOV-01]` commit-order deadlock in `close-and-verify` by removing `PLAN.md` after `git commit` succeeds.
+- Aligned `RN-01` verification target (`test_contract_schema_sync`), hardened strict typing in `tests/test_invariants.py` with extensible multi-domain field validation, protected test/kernel files in `pre-commit`, and updated `sr-critic-reviewer` to load active domain profiles.
+
 ## [2.0.0] - 2026-12-03
 
 ### Added

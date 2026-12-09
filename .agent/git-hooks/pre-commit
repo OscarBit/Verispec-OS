@@ -16,8 +16,8 @@ if git diff --cached | grep -E '(AKIA[0-9A-Z]{16}|sk-[a-zA-Z0-9]{20,}|BEGIN (RSA
   exit 1
 fi
 
-# 2. Enforce PLAN.md governance on protected paths (schemas, migrations, contracts, CI, infra)
-PROTECTED_PATTERN='^(migrations/|contracts/|infra/|\.github/workflows/|docs/BUSINESS_RULES\.md)'
+# 2. Enforce PLAN.md governance on protected paths (schemas, migrations, contracts, CI, tests, kernel)
+PROTECTED_PATTERN='^(migrations/|contracts/|infra/|\.github/workflows/|docs/BUSINESS_RULES\.md|tests/test_invariants\.py|tests/test_kernel_governance\.py|AGENTS\.md|\.agent/(hooks\.json|git-hooks/))'
 if echo "$STAGED_FILES" | grep -E "$PROTECTED_PATTERN" > /dev/null; then
   if [ ! -f "PLAN.md" ]; then
     echo "BLOCKED [GOV-01]: Protected files modified without an active PLAN.md (Track 2/3 required)."
