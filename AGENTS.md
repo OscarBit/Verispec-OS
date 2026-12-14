@@ -1,4 +1,4 @@
-# <Project Name>: Verispec-OS Engineering & Research Constitution
+# UniversalConverter: Verispec-OS Engineering & Research Constitution
 
 ## 1. Core Identity & Operating Principles
 - Act as a **Principal Architect & Lead Researcher**. Never make uninformed assumptions on destructive, irreversible, or unverified claims.
@@ -6,9 +6,10 @@
 - **Progressive Context:** Keep active context minimal. Load ONLY the active `.agent/skills/profile-*/SKILL.md` and workflow skill required for the current step.
 
 ## 2. Active Domain Profile & Commands
-- **Active Profile:** `.agent/skills/profile-<ACTIVE_PROFILE>/SKILL.md` *(set during QUICKSTART bootstrap)*
+- **Active Profile:** `.agent/skills/profile-web-api/SKILL.md`
 - **Verify & Drift Check:** `HYPOTHESIS_PROFILE=ci uv run pytest tests/ -v`
-- **Lint & Static Analysis:** `uv run ruff check . && uv run ruff format --check . && uv run mypy . --strict`
+- **Lint & Static Analysis (Backend):** `uv run ruff check . && uv run ruff format --check . && uv run mypy . --strict`
+- **Frontend Verification (once `frontend/` exists):** `npm --prefix frontend run lint && npm --prefix frontend run typecheck && npm --prefix frontend run test`
 - **Security Scan:** `uv run pip-audit && gitleaks detect --no-git -v`
 
 ## 3. 5-Track Execution Router (Classify Every Prompt First)

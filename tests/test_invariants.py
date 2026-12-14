@@ -106,33 +106,74 @@ def test_contract_schema_sync() -> None:
 
 
 def validate_conservation_transition(initial_qty: float, next_qty: float) -> None:
-    """Domain invariant validator (RN-02): output quantity cannot exceed intake."""
+    """Legacy helper retained for numerical non-negativity checks."""
     if initial_qty < 0 or next_qty < 0:
-        raise ValueError("RN-02 Violation: quantities must be non-negative.")
+        raise ValueError("Quantities must be non-negative.")
     if next_qty > initial_qty:
-        raise ValueError(
-            f"RN-02 Violation: next_qty ({next_qty}) exceeds initial_qty ({initial_qty})"
-        )
+        raise ValueError(f"next_qty ({next_qty}) exceeds initial_qty ({initial_qty})")
+
+
+def test_rn02_local_only_contract() -> None:
+    """
+    RN-02: Verify domain contract enforces local-only runtime protection
+    (sensitive runtime paths and host env vars are listed in never_expose).
+    """
+    contract = load_domain_contract()
+    never_expose = contract.get("never_expose", {})
+    runtime_hidden = set(never_expose.get("SystemRuntime", []))
+    required_hidden = {"temp_root_abs_path", "internal_error_traceback", "host_env_vars"}
+    assert required_hidden.issubset(runtime_hidden)
+
+
+def validate_upload_size(file_size_bytes: int, max_file_size_mb: int) -> None:
+    """RN-03: Enforce configurable max_file_size_mb within contract bounds [1, 2048]."""
+    if not (1 <= max_file_size_mb <= 2048):
+        raise ValueError("RN-03 Violation: max_file_size_mb out of contract bounds [1, 2048].")
+    if file_size_bytes < 1 or file_size_bytes > max_file_size_mb * 1024 * 1024:
+        raise ValueError("RN-03 Violation: file_size_bytes exceeds configured limit or is empty.")
 
 
 @given(
-    initial_qty=st.floats(min_value=0.01, max_value=1e6, allow_nan=False, allow_infinity=False),
-    excess=st.floats(min_value=0.0001, max_value=1e6, allow_nan=False, allow_infinity=False),
+    max_mb=st.integers(min_value=1, max_value=2048),
+    excess_bytes=st.integers(min_value=1, max_value=10_000_000),
 )
-def test_rn02_conservation_property(initial_qty: float, excess: float) -> None:
-    """
-    Property-Based Invariant Test (RN-02):
-    Falsifies any transition where output quantity exceeds initial intake across
-    randomized floating-point edge cases.
-    """
-    with pytest.raises(ValueError, match="RN-02"):
-        validate_conservation_transition(initial_qty, initial_qty + excess)
+def test_rn03_file_size_bounds_property(max_mb: int, excess_bytes: int) -> None:
+    """Property-Based Test (RN-03): Rejects any upload exceeding max_file_size_mb."""
+    limit_bytes = max_mb * 1024 * 1024
+    validate_upload_size(limit_bytes, max_mb)
+    with pytest.raises(ValueError, match="RN-03"):
+        validate_upload_size(limit_bytes + excess_bytes, max_mb)
 
 
-@given(
-    initial_qty=st.floats(min_value=0.0, max_value=1e6, allow_nan=False, allow_infinity=False),
-    ratio=st.floats(min_value=0.0, max_value=1.0, allow_nan=False, allow_infinity=False),
-)
-def test_rn02_valid_conservation_property(initial_qty: float, ratio: float) -> None:
-    """Property-Based Invariant Test (RN-02): valid non-negative reductions always pass."""
-    validate_conservation_transition(initial_qty, initial_qty * ratio)
+def validate_ttl_seconds(ttl_seconds: int) -> None:
+    """RN-04: Enforce ephemeral temp TTL bounds [30, 86400] seconds."""
+    if not (30 <= ttl_seconds <= 86400):
+        raise ValueError("RN-04 Violation: temp_ttl_seconds out of bounds [30, 86400].")
+
+
+@given(ttl=st.integers(min_value=30, max_value=86400))
+def test_rn04_ttl_bounds_property(ttl: int) -> None:
+    """Property-Based Test (RN-04): Valid TTLs within [30, 86400] always pass."""
+    validate_ttl_seconds(ttl)
+
+
+def sanitize_filename(raw_name: str) -> str:
+    """RN-05: Strip directory components and reject traversal or null bytes."""
+    if "\x00" in raw_name:
+        raise ValueError("RN-05 Violation: null byte in filename.")
+    cleaned = raw_name.replace("\\", "/").split("/")[-1]
+    if cleaned in {"", ".", ".."}:
+        raise ValueError("RN-05 Violation: invalid or traversal filename.")
+    return cleaned
+
+
+@given(segment=st.text(min_size=1, max_size=64).filter(lambda s: "/" not in s and "\\" not in s))
+def test_rn05_safe_filename_isolation_property(segment: str) -> None:
+    """Property-Based Test (RN-05): Sanitized filenames exclude separators and traversal."""
+    candidate = f"../../{segment}"
+    if "\x00" in candidate or segment in {".", ".."}:
+        with pytest.raises(ValueError, match="RN-05"):
+            sanitize_filename(candidate)
+    else:
+        result = sanitize_filename(candidate)
+        assert "/" not in result and "\\" not in result and result not in {"", ".", ".."}
