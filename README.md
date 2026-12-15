@@ -74,16 +74,8 @@ Verispec-OS uses a single universal governance kernel paired with pluggable doma
 
 ## Quickstart
 
-1. **Clone, Create `.venv` & Initialize:**
-   ```bash
-   git clone https://github.com/OscarBit/verispec-os.git <new-project>
-   cd <new-project>
-   rm -rf .git && git init && git branch -M main
-   git config core.hooksPath .agent/git-hooks
-   chmod +x .agent/git-hooks/pre-commit
-   uv sync --locked --group dev   # Creates .venv with locked verification tools (omit if swapping out Python)
-   ```
-2. **Bootstrap via AI:** Open your AI IDE or CLI (Antigravity, Claude Code, Codex CLI) and follow [`QUICKSTART.md`](./QUICKSTART.md) to run the `/grill-me` project initialization interview.
+1. **Talk-First Bootstrap (Recommended — Zero Manual Git Setup):** Open your AI IDE or CLI (Antigravity, Claude Code, Codex CLI, Cursor) in your `repos/` folder or an empty workspace and paste the **Option 1 URL Prompt** from [`QUICKSTART.md`](./QUICKSTART.md) (pointing at `https://github.com/OscarBit/verispec-os.git`). The AI will seed the template, run the `/grill-me` discovery interview, name and initialize the repo, and verify the governance suite before you commit.
+2. **Repeat Users & Offline Fallback:** [`QUICKSTART.md`](./QUICKSTART.md) also includes a copy-pasteable **Global Bootstrap Rule** (`~/.gemini/GEMINI.md`, `~/.claude/CLAUDE.md`, `~/.codex/instructions.md`) and the **Manual Clone** fallback (`Path B`).
 3. **Read the Full Playbook:** See [`docs/DEVELOPMENT_METHODOLOGY.md`](./docs/DEVELOPMENT_METHODOLOGY.md), [`COMMIT_CONVENTION.md`](./COMMIT_CONVENTION.md), and [`CHANGELOG.md`](./CHANGELOG.md).
 
 ---

@@ -9,6 +9,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Con
 - **CI & Executable Contracts (`CR-2026-001`):** Added `pyproject.toml`, `uv.lock`, and hardened `.github/workflows/ci.yml` running `shellcheck`, `ruff`, `mypy --strict`, `pytest` + deterministic `Hypothesis` (`ci` profile), `pip-audit`, and OSS `gitleaks` on every push and PR.
 - **Kernel Governance Meta-Suite (`tests/test_kernel_governance.py`):** Added automated checks for `AGENTS.md`/`SKILL.md` line budgets, YAML frontmatter, `BUSINESS_RULES.md` verification traceability, hidden/bidi Unicode hygiene, and isolated `tmp_path` behavioral tests for `.agent/git-hooks/pre-commit`.
 
+### Changed
+- **Talk-First Bootstrap (`QUICKSTART.md`, `README.md`):** Added **Path A: Talk-First Bootstrap** (copy-pasteable URL prompt and global agent rule for `_verispec_seed` discovery before repo naming/git init) and moved the manual clone flow to **Path B: Manual Clone (Offline / Fallback)** with cross-platform Windows/POSIX notes.
+
 ### Fixed
 - Resolved `[GOV-01]` commit-order deadlock in `close-and-verify` by removing `PLAN.md` after `git commit` succeeds.
 - Aligned `RN-01` verification target (`test_contract_schema_sync`), hardened strict typing in `tests/test_invariants.py` with extensible multi-domain field validation, protected test/kernel files in `pre-commit`, and updated `sr-critic-reviewer` to load active domain profiles.
