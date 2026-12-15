@@ -6,6 +6,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Con
 ## [Unreleased]
 
 ### Added
+- **UniversalConverter (`CR-2026-001`):**
+  - **Backend (`backend/app/`):** FastAPI local-only conversion service supporting Images (`PNG`, `HEIC`, `JPEG`, `WEBP`, `BMP`, `TIFF`), Documents (`MD`, `HTML`, `TXT`, `PDF`, `DOCX`), Audio (`MP3`, `WAV`, `FLAC`, `OGG`, `M4A`), and Video (`MP4`, `WEBM`, `MKV`, `MOV`, `GIF`), with magic-byte validation, streaming upload size cutoff, zero-egress URL/DOCX stripping, `X-Job-Token` capability-header ownership checks, and refcounted ephemeral cleanup.
+  - **Frontend (`frontend/`):** React + Vite + TypeScript UI with sticky header (`Images | Documents | Audio | Video | Configuration`), `100% Local · Offline` badge, drag-and-drop converter, and Configuration settings tab.
+  - **Containerization:** Hardened non-root `Dockerfile` (`libheif1` + `ffmpeg`) and `docker-compose.yml` (`cap_drop: [ALL]`, `no-new-privileges:true`).
+  - **Profiles:** Updated `.agent/skills/profile-web-api/SKILL.md` and added `.agent/skills/profile-media-pipeline/SKILL.md`.
 - **CI & Executable Contracts (`CR-2026-001`):** Added `pyproject.toml`, `uv.lock`, and hardened `.github/workflows/ci.yml` running `shellcheck`, `ruff`, `mypy --strict`, `pytest` + deterministic `Hypothesis` (`ci` profile), `pip-audit`, and OSS `gitleaks` on every push and PR.
 - **Kernel Governance Meta-Suite (`tests/test_kernel_governance.py`):** Added automated checks for `AGENTS.md`/`SKILL.md` line budgets, YAML frontmatter, `BUSINESS_RULES.md` verification traceability, hidden/bidi Unicode hygiene, and isolated `tmp_path` behavioral tests for `.agent/git-hooks/pre-commit`.
 

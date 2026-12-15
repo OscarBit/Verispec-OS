@@ -9,3 +9,4 @@ description: Enforces field-level RBAC, OWASP API security, ACID transactions, a
 2. **OWASP API1/API3 Enforcement (`RN-WEB-02`):** Every resource lookup by ID must verify object-level ownership/role authorization before returning data or mutating state.
 3. **ACID & Concurrency Safety (`RN-WEB-03`):** Financial, inventory, and status-transition endpoints must execute inside atomic transactions with row-level locking (`with_for_update()`) to prevent race conditions.
 4. **Hardened Containers (`RN-WEB-04`):** Docker images must run as non-root users, drop Linux capabilities (`--cap-drop=ALL`), and never embed secrets in `VITE_*` build arguments.
+5. **Local-First UX Integrity (`RN-WEB-05`):** UI must present a clean, ad-free, redirect-free conversion flow with explicit format selection, real-time size/format validation, and accessible keyboard navigation across `Images`, `Documents`, `Audio`, `Video`, and `Configuration`.

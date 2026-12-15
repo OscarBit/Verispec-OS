@@ -2,33 +2,146 @@ version: "2.0"
 framework: "Verispec-OS"
 
 roles:
+  - LocalUser
   - Admin
-  - Operator
-  - Analyst
-  - Viewer
 
 never_expose:
-  User:
-    - password_hash
-    - totp_secret
-    - api_token_hash
+  SystemRuntime:
+    - temp_root_abs_path
+    - internal_error_traceback
+    - host_env_vars
+  ConversionJob:
+    - job_token_hash
 
 entities:
-  SampleEntity:
-    description: "Template entity demonstrating field-level RBAC and invariant bounds."
+  ConversionJob:
+    description: "Ephemeral local file conversion job across Images, Documents, Audio, and Video."
     fields:
-      id:
-        Admin: r
-        Operator: r
-        Analyst: r
-        Viewer: r
-      unit_price:
-        Admin: rw
-        Operator: none
-        Analyst: r
-        Viewer: none
-      net_weight_ct:
-        Admin: rw
-        Operator: rw
-        Analyst: r
-        Viewer: r
+      job_id:
+        type: string
+        description: "UUIDv4 identifier for the isolated conversion workspace."
+        access:
+          LocalUser: r
+          Admin: r
+      category:
+        type: string
+        description: "Media category: images | documents | audio | video."
+        access:
+          LocalUser: rw
+          Admin: rw
+      source_format:
+        type: string
+        description: "Server-derived source format determined by magic-byte inspection."
+        access:
+          LocalUser: r
+          Admin: r
+      target_format:
+        type: string
+        description: "Requested output format."
+        access:
+          LocalUser: rw
+          Admin: rw
+      file_size_bytes:
+        type: integer
+        description: "Uploaded file size in bytes; must not exceed configured limit."
+        bounds:
+          min: 1
+          max: 2147483648
+        access:
+          LocalUser: r
+          Admin: r
+      output_filename:
+        type: string
+        description: "Sanitized converted output filename."
+        access:
+          LocalUser: r
+          Admin: r
+      output_size_bytes:
+        type: integer
+        description: "Converted artifact size in bytes."
+        bounds:
+          min: 0
+          max: 2147483648
+        access:
+          LocalUser: r
+          Admin: r
+      status:
+        type: string
+        description: "Job lifecycle state: pending | processing | completed | failed | expired."
+        access:
+          LocalUser: r
+          Admin: r
+      error_message:
+        type: string
+        description: "Sanitized user-facing error message without paths or tracebacks."
+        access:
+          LocalUser: r
+          Admin: r
+      created_at:
+        type: string
+        description: "ISO-8601 UTC timestamp when the job was created."
+        access:
+          LocalUser: r
+          Admin: r
+      expires_at:
+        type: string
+        description: "ISO-8601 UTC timestamp when the ephemeral workspace expires."
+        access:
+          LocalUser: r
+          Admin: r
+
+  AppConfiguration:
+    description: "Runtime configuration editable from the Configuration tab."
+    fields:
+      max_file_size_mb:
+        type: integer
+        description: "Configurable upload size limit in MB."
+        bounds:
+          min: 1
+          max: 2048
+        access:
+          LocalUser: rw
+          Admin: rw
+      temp_ttl_seconds:
+        type: integer
+        description: "Seconds before ephemeral temp files are purged if not yet downloaded."
+        bounds:
+          min: 30
+          max: 86400
+        access:
+          LocalUser: rw
+          Admin: rw
+      delete_after_download:
+        type: boolean
+        description: "Whether temp files are purged immediately after download completes."
+        access:
+          LocalUser: rw
+          Admin: rw
+
+  FormatCapability:
+    description: "Supported conversion pairs per header category."
+    fields:
+      category:
+        type: string
+        description: "Header tab category (images, documents, audio, video)."
+        access:
+          LocalUser: r
+          Admin: r
+      enabled:
+        type: boolean
+        description: "Whether the category is active."
+        access:
+          LocalUser: r
+          Admin: r
+      formats:
+        type: array
+        description: "Supported format identifiers in this category."
+        access:
+          LocalUser: r
+          Admin: r
+      supported_pairs:
+        type: object
+        description: "Mapping of source_format -> list of valid target_formats."
+        access:
+          LocalUser: r
+          Admin: r
